@@ -1,105 +1,125 @@
-import { aboutCopy, getEpisodes, podcastCopy } from '@/content';
-import { mailto, site } from '@/config/site';
+import { Link } from 'react-router-dom';
+import { aboutCopy } from '@/content';
+import { site } from '@/config/site';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { ButtonLink } from '@/components/ui/Button';
-import { EpisodeCard } from '@/components/podcast/EpisodeCard';
-import { JoinCircleButton } from '@/components/circle/JoinCircleButton';
+import { Butterfly } from '@/components/home/Butterfly';
 import styles from './AboutPage.module.css';
 
+const pad = (n: number) => String(n).padStart(2, '0');
+
+/**
+ * About — her v3 mockup's about.html: dark intro, the first-person story, the
+ * five pillars as her own journey (Amendment 5), and the ladder as four cards
+ * (change list line 47). Her mockup shows a placeholder block where the
+ * portrait goes; the real photograph is used instead.
+ */
 export function AboutPage() {
-  usePageMeta({
-    title: 'About',
-    description: `Meet ${site.host.name} — talent amplifier, podcast host, and nutrition coach.`,
-  });
-  const { host } = site;
-  const episodes = getEpisodes();
   const c = aboutCopy;
+  usePageMeta({ title: 'About', description: c.intro });
 
   return (
     <>
-      {/* 1. Her, first */}
-      <section className={styles.intro} aria-labelledby="about-title">
-        <div className={`container ${styles.introGrid}`}>
+      <section className={styles.hero} aria-labelledby="about-title">
+        <Butterfly className={styles.heroButterfly} />
+        <div className={`container ${styles.heroInner}`}>
+          <p className={styles.heroEyebrow}>{c.eyebrow}</p>
+          <h1 id="about-title" className={styles.heroTitle}>
+            {c.title}
+          </h1>
+          <p className={styles.heroLead}>{c.intro}</p>
+        </div>
+      </section>
+
+      <section className={styles.story} aria-labelledby="story-title">
+        <div className={`container ${styles.storyGrid}`}>
           <figure className={styles.portraitFrame}>
             <img
-              src={host.portrait.src}
-              srcSet={`${host.portrait.thumb.src} ${host.portrait.thumb.width}w, ${host.portrait.src} ${host.portrait.width}w`}
-              sizes="(min-width: 52rem) 24rem, 90vw"
-              alt={host.portrait.alt}
-              width={host.portrait.width}
-              height={host.portrait.height}
-              fetchPriority="high"
+              src={site.host.portrait.src}
+              srcSet={`${site.host.portrait.thumb.src} ${site.host.portrait.thumb.width}w, ${site.host.portrait.src} ${site.host.portrait.width}w`}
+              sizes="(min-width: 52rem) 30rem, 90vw"
+              alt={site.host.portrait.alt}
+              width={site.host.portrait.width}
+              height={site.host.portrait.height}
             />
           </figure>
-
-          <div className={styles.introText}>
-            <p className="eyebrow">About</p>
-            <h1 id="about-title" className={styles.name}>
-              {host.name}
-            </h1>
-            <p className={styles.roles}>{c.roles.join(' · ')}</p>
-            {c.bio.map((p) => (
-              <p key={p} className={styles.lead}>
+          <div className={styles.storyText}>
+            <p id="story-title" className="eyebrow">
+              {c.story.eyebrow}
+            </p>
+            {c.story.paragraphs.map((p) => (
+              <p key={p} className={styles.storyParagraph}>
                 {p}
               </p>
             ))}
-            <ul className={styles.credentials} aria-label="Credentials">
-              {c.credentials.map((cr) => (
-                <li key={cr.short} title={cr.full ?? 'Full title to be confirmed'}>
-                  {cr.full ?? cr.short}
-                </li>
-              ))}
-            </ul>
+            <p className={styles.storyClosing}>{c.story.closing}</p>
+            <p className={styles.career}>{c.story.career}</p>
+            <p className={styles.byline}>{c.story.byline}</p>
           </div>
         </div>
       </section>
 
-      {/* 2. Why — her line and the one-line mission */}
-      <section className={styles.why} aria-labelledby="why-title">
-        <div className={`container-narrow ${styles.whyInner}`}>
-          <h2 id="why-title" className={styles.h2}>
-            {c.why.title}
+      <section className={styles.framework} aria-labelledby="framework-title">
+        <Butterfly className={styles.frameworkButterfly} />
+        <div className={`container ${styles.frameworkInner}`}>
+          <p className={`${styles.heroEyebrow} ${styles.onNavy}`}>{c.framework.eyebrow}</p>
+          <h2 id="framework-title" className={styles.h2}>
+            {c.framework.title}
           </h2>
-          <blockquote className={styles.statement}>
-            <p>“{c.why.statement}”</p>
-          </blockquote>
-          <p className={styles.mission}>{c.why.mission}</p>
-        </div>
-      </section>
-
-      {/* 3. Proof through the work */}
-      <section className={styles.work} aria-labelledby="work-title">
-        <div className="container">
-          <h2 id="work-title" className={styles.h2}>
-            {c.work.title}
-          </h2>
-          <div className={styles.episodes}>
-            {episodes.map((ep) => (
-              <EpisodeCard key={ep.slug} episode={ep} />
+          <p className={styles.frameworkLede}>{c.framework.lede}</p>
+          <ol className={styles.pillars}>
+            {c.framework.items.map((item, i) => (
+              <li key={item.title} className={styles.pillar}>
+                <span className={styles.pillarNumber} aria-hidden="true">
+                  {pad(i + 1)}
+                </span>
+                <h3 className={styles.pillarTitle}>
+                  {item.title}{' '}
+                  {/* In-flow copy is invisible and preserves the line breaks;
+                      the visible tag is taken out of flow so all five align. */}
+                  <span className={`${styles.pillarTag} ${styles.pillarTagSpacer}`} aria-hidden="true">
+                    {item.tag}
+                  </span>
+                  <span className={`${styles.pillarTag} ${styles.pillarTagFixed}`}>{item.tag}</span>
+                </h3>
+                <p className={styles.pillarBody}>{item.body}</p>
+              </li>
             ))}
-          </div>
+          </ol>
+          <p className={styles.frameworkLink}>
+            {c.framework.link.before}
+            <Link to={c.framework.link.to}>{c.framework.link.text}</Link>
+          </p>
         </div>
       </section>
 
-      {/* 4. Next steps */}
       <section className={styles.next} aria-labelledby="next-title">
         <div className={`container ${styles.nextInner}`}>
+          <p className="eyebrow">{c.next.eyebrow}</p>
           <h2 id="next-title" className={styles.h2}>
             {c.next.title}
           </h2>
-          <div className={styles.ctas}>
-            <ButtonLink to="/podcast">Listen to the Podcast</ButtonLink>
-            <ButtonLink to={mailto('Be a Guest — IAV Podcast Circle')} variant="mauve">
-              {podcastCopy.guest.cta}
-            </ButtonLink>
-            <JoinCircleButton variant="periwinkle" />
-            <ButtonLink to="/book-a-consultation" variant="blush">
-              Book a Consultation
-            </ButtonLink>
+          <div className={styles.cards}>
+            {c.next.cards.map((card, i) => (
+              <article
+                key={card.title}
+                className={[styles.card, card.feature ? styles.cardFeature : '', i === 0 ? styles.cardFirst : '']
+                  .filter(Boolean)
+                  .join(' ')}
+              >
+                <p className={styles.cardStep}>
+                  <span className={styles.cardNumber} aria-hidden="true">
+                    {pad(i + 1)}
+                  </span>
+                  <span className={styles.cardMeta}>{card.meta}</span>
+                </p>
+                <h3 className={styles.cardTitle}>{card.title}</h3>
+                <p className={styles.cardBody}>{card.body}</p>
+                <Link to={card.to} className={styles.cardLink}>
+                  {card.cta}
+                </Link>
+              </article>
+            ))}
           </div>
-          <p className={styles.contact}>
-            Or write to me at <a href={mailto()}>{site.contact.email}</a>
-          </p>
         </div>
       </section>
     </>

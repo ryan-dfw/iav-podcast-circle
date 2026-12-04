@@ -85,7 +85,7 @@ export default async (req: Request): Promise<Response> => {
   }
 
   const token = encodeURIComponent(issueToken(address, intent));
-  const sent = await sendKitLink(address, `${siteUrl(req)}/circle-starter/1?t=${token}`);
+  const sent = await sendKitLink(address, `${siteUrl(req)}/golden-handcuffs-reset/1?t=${token}`);
   if (!sent.ok) {
     // Logged for us, generic for them — the visitor can't fix our mail config.
     console.error('kit-request: send failed', sent.error);

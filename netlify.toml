@@ -9,17 +9,6 @@
   node_bundler = "esbuild"
   included_files = ["netlify/assets/**"]
 
-# Studio is unlinked; keep it out of search results too.
-[[headers]]
-  for = "/studio/*"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
-
-[[headers]]
-  for = "/studio"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
-
 # Same-origin proxy for the channel's RSS feed, Shorts excluded (browsers can't fetch it directly).
 # Keep the playlist_id in sync with src/config/integrations.ts and vite.config.ts.
 [[redirects]]
@@ -27,6 +16,37 @@
   to = "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFxfm6b5Y5mdn5vTh3fbRqcQ"
   status = 200
   force = true
+
+# The free kit was renamed from the Circle Starter (change list line 4).
+# Netlify keeps the query string, so an emailed ?t=… token survives.
+[[redirects]]
+  from = "/circle-starter"
+  to = "/golden-handcuffs-reset/1"
+  status = 301
+
+[[redirects]]
+  from = "/circle-starter/:page"
+  to = "/golden-handcuffs-reset/:page"
+  status = 301
+
+# The Circle page is gone (change list Amendment 3); its offer content lives
+# in the homepage's Work With Me section.
+[[redirects]]
+  from = "/circle"
+  to = "/#work-with-me"
+  status = 301
+
+# The Articles page and its quote series are gone (change list Amendment 4);
+# anything under /articles goes to the homepage.
+[[redirects]]
+  from = "/articles"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/articles/*"
+  to = "/"
+  status = 301
 
 # Single-page app: serve index.html for every route (/podcast/episode-01, /episode01, …)
 # Functions declare their own /api/* paths and are matched before this.

@@ -1,6 +1,8 @@
 /**
- * "The Circle Starter — 7 Days to Find Your Gift and Your People" — the free
- * opt-in kit promised on the home page hero.
+ * "The Golden Handcuffs Reset: 7 Days to Name the Fear That Keeps You Stuck" —
+ * the free opt-in kit promised on the home page hero. It replaced the Circle
+ * Starter workbook (change list line 4), which is why the identifiers in this
+ * file still read circleStarter*.
  *
  * The journal's prose is NOT here. It's served by `/api/kit-content` to
  * requests carrying a valid token, so it never reaches the JS bundle — see
@@ -14,8 +16,8 @@ export type { CircleStarterContent, CircleStarterDay, CircleStarterPageData, Kit
 /** Shown to anyone without a valid link — public on purpose. */
 export const circleStarterGate = {
   eyebrow: 'A 7-Day Guided Journal',
-  title: 'The Circle Starter',
-  subtitle: 'Seven days, a few honest questions, and the gift that was there all along.',
+  title: 'The Golden Handcuffs Reset',
+  subtitle: 'Seven days to name the fear that keeps you stuck, and see the door it’s been hiding.',
   lead: 'The journal is sent by email. Tell us where to send it and a link comes straight back — read it here a day at a time, or print the PDF and write on paper.',
   cta: 'Send me the journal',
   sending: 'Sending…',

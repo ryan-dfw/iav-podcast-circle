@@ -24,21 +24,24 @@ const socials: Array<Omit<SocialLink, 'url'> & { url?: string }> = [
 ];
 
 export const site = {
-  name: 'IAV Podcast Circle',
+  name: 'IAV Circle',
   /** Short brand name shown in the header wordmark and footer. */
   shortName: 'IAV Circle',
-  tagline: 'Talent Amplified',
-  subtagline: 'Where raw stories become legacy.',
+  /** Short form of the offer positioning; used as the home page title suffix.
+   * Source: developer change list, Global #1 (2026-11-27). */
+  tagline: 'From Golden Handcuffs to Her Own Gift',
   /** Production origin, used for canonical/OG URLs. */
   url: 'https://iavcircle.com',
+  /** Short form of the canonical offer sentence, verbatim from the client's
+   * offer-language amendment (2026-11-28). Her wording is a legal line — do not reword. */
   defaultDescription:
-    'IAV Podcast Circle captures talented people in their raw, human state before the world meets them — preserving a human capsule through intimate podcast conversations.',
+    'I help corporate women in golden handcuffs rewire fear and build the mindset to grow in their career — or step into the business they desire.',
 
   host: {
     name: 'Isha Vazquez',
-    roles: ['Talent Amplifier', 'Podcast host & nutrition coach', 'Certified in neuropsychology'],
-    // From the handoff ("Professional bio (CNC, CNP)"). Confirm exact wording with the client.
-    credentials: 'CNC, CNP',
+    roles: ['Talent Amplifier', 'Writer', 'Podcast host'],
+    /** Global #4: one line, no placeholder. Exact titles still to come from her. */
+    credentials: 'Certified in nutrition and neuropsychology.',
     portrait: {
       src: '/images/isha-vazquez-about.webp',
       thumb: { src: '/images/isha-vazquez-about_thumb.webp', width: 640 },

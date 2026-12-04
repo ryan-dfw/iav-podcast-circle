@@ -1,169 +1,409 @@
-.h2 {
-  font-size: var(--step-3);
-}
+/* About — layout follows her v3 about.html; colours and type are the site's. */
 
-/* 1. Intro ---------------------------------------------------------- */
-.intro {
-  padding-block: var(--space-xl);
-  background:
-    radial-gradient(50% 70% at 0% 30%, rgb(244 201 216 / 0.35), transparent 70%),
-    var(--cream);
-}
-
-.introGrid {
-  display: grid;
-  gap: var(--space-l);
-  align-items: center;
-}
-
-.portraitFrame {
-  /* Stacked (single-column) layout always shows the photo first, above the
-     text — explicit, so it holds regardless of source order. */
-  order: -1;
-  margin: 0;
-  justify-self: center;
-  width: min(100%, 24rem);
-  aspect-ratio: 4 / 5;
+.hero {
+  position: relative;
   overflow: hidden;
-  border-radius: 999px 999px var(--radius-l) var(--radius-l);
-  background: var(--tint-lavender);
-  box-shadow: var(--shadow-soft);
+  padding-block: clamp(4rem, 3rem + 5vw, 7rem);
+  background: var(--navy);
+  color: var(--cream);
+}
+
+.heroInner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--space-s);
+}
+
+.heroButterfly {
+  position: absolute;
+  z-index: 0;
+  top: 24px;
+  right: 6%;
+  width: 200px;
+  height: auto;
+  color: #b8c2f0;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.heroEyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--blush);
+}
+
+.onNavy {
+  color: var(--blush);
+}
+
+.heroTitle {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(2.75rem, 2rem + 3.4vw, 4.75rem);
+  line-height: 1.02;
+  color: var(--cream);
+}
+
+.heroLead {
+  max-width: 54rem;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: #dcd8e4;
+}
+
+/* My story */
+
+.story {
+  padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+  background: var(--cream);
+}
+
+.storyGrid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: clamp(2rem, 4vw, 4rem);
+}
+
+/* Her mockup shows a plain rectangle because it had no photograph; the arch
+   framing is the one she approved earlier, kept here at a larger size. */
+.portraitFrame {
+  flex: 1 1 24rem;
+  max-width: 30rem;
+  /* Once the story grid wraps to one column the frame is narrower than the
+     row, so centre it rather than leaving it hard against the left gutter. */
+  margin: 0 auto;
 }
 
 .portraitFrame img {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
-  object-position: center 8%;
+  object-position: center 20%;
+  border-radius: 999px 999px var(--radius-l) var(--radius-l);
 }
 
-.introText {
+.storyText {
+  flex: 999 1 28rem;
+  min-width: 0;
   display: grid;
   gap: var(--space-s);
 }
 
-.name {
-  font-size: var(--step-4);
-  font-weight: 400;
-  line-height: 1;
+.storyParagraph {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--charcoal);
 }
 
-.roles {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: var(--step-1);
+.storyClosing {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.career {
+  margin-top: var(--space-s);
+  padding-top: var(--space-s);
+  border-top: 1px solid var(--color-rule);
+  font-size: 1rem;
+  line-height: 1.7;
   color: var(--slate-blue);
 }
 
-.lead {
-  max-width: 36rem;
-  font-size: 1.1rem;
-  line-height: 1.8;
+.byline {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--slate-blue);
 }
 
-.credentials {
+/* My framework — the five pillars, her own journey */
+
+.framework {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(4rem, 3rem + 4vw, 6.5rem);
+  background: var(--navy);
+  color: var(--cream);
+}
+
+.frameworkButterfly {
+  position: absolute;
+  z-index: 0;
+  top: 40px;
+  left: 4%;
+  width: 150px;
+  height: auto;
+  color: #b8c2f0;
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.frameworkInner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--space-s);
+}
+
+.h2 {
+  font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem);
+  line-height: 1.08;
+}
+
+.framework .h2 {
+  color: var(--cream);
+}
+
+.frameworkLede {
+  max-width: 44rem;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: #dcdce6;
+}
+
+.pillars {
   list-style: none;
-  margin: var(--space-xs) 0 0;
+  margin: var(--space-s) 0 0;
   padding: 0;
+  border-bottom: 1px solid rgb(247 244 239 / 0.22);
+}
+
+.pillar {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-xs);
+  align-items: baseline;
+  gap: 0.5rem 2rem;
+  padding-block: 1.75rem;
+  border-top: 1px solid rgb(247 244 239 / 0.22);
 }
 
-.credentials li {
-  padding: 0.35em 0.9em;
-  border: 1px solid var(--gray-blue);
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  color: var(--navy);
-  background: var(--surface);
-}
-
-/* Below this, stacked with the portrait on top (order: -1 above). The
-   two-column layout only kicks in once there's room for a real side-by-side
-   — 768-1080px was a cramped, squeezed-looking in-between. */
-@media (min-width: 67.5rem) {
-  .introGrid {
-    grid-template-columns: minmax(16rem, 24rem) 1fr;
-    gap: var(--space-xl);
-  }
-}
-
-/* 2. Why ------------------------------------------------------------ */
-.why {
-  padding-block: var(--space-xl);
-  background: var(--tint-lavender);
-}
-
-.whyInner {
-  display: grid;
-  gap: var(--space-m);
-  text-align: center;
-}
-
-.statement {
-  margin: 0;
-}
-
-.statement p {
+.pillarNumber {
+  width: 3rem;
   font-family: var(--font-serif);
-  font-size: var(--step-1);
-  font-style: italic;
-  line-height: 1.45;
-  color: var(--navy);
+  font-size: 1.375rem;
+  color: var(--blush);
 }
 
-.mission {
-  font-size: 0.85rem;
-  letter-spacing: 0.14em;
+.pillarTitle {
+  position: relative;
+  flex: 1 1 17.5rem;
+  font-size: 1.875rem;
+  color: var(--cream);
+}
+
+.pillarTag {
+  display: inline-block;
+  vertical-align: 0.22em;
+  margin-left: 0.55rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: var(--lavender);
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--slate-blue);
+  color: var(--navy);
+  white-space: nowrap;
 }
 
-.whyInner > :last-child {
-  text-align: left;
+.pillarBody {
+  flex: 2 1 23.75rem;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: #dcdce6;
 }
 
-/* 3. Work ----------------------------------------------------------- */
-.work {
-  padding-block: var(--space-xl);
+.frameworkLink {
+  margin-top: var(--space-s);
+  font-size: 1.0625rem;
+  color: #dcdce6;
 }
 
-.work .h2 {
-  margin-bottom: var(--space-l);
-  text-align: center;
+.frameworkLink a {
+  color: var(--blush);
+  font-weight: 600;
 }
 
-.episodes {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 24rem));
-  justify-content: center;
-  gap: var(--space-l);
-}
+/* Work with Isha — the ladder, as four cards */
 
-/* 4. Next ----------------------------------------------------------- */
 .next {
-  padding-block: var(--space-xl);
-  background: var(--tint-blush);
+  padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+  background: var(--cream);
 }
 
 .nextInner {
   display: grid;
-  justify-items: center;
-  gap: var(--space-m);
-  text-align: center;
-}
-
-.ctas {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
   gap: var(--space-s);
 }
 
-.contact {
-  color: var(--color-muted);
+/* The ladder. Four even columns on wide screens and a 2x2 below, so the row
+   never leaves a single orphan card. Steps 1 and 3 carry the weight: the free
+   kit is the thing to take now, the programs are the thing being sold. */
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: repeat(4, auto);
+  gap: var(--space-s);
+  margin-top: var(--space-m);
+  align-items: stretch;
+}
+
+
+
+@media (min-width: 40rem) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-m);
+  }
+}
+
+@media (min-width: 72rem) {
+  .cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.card {
+  display: grid;
+  align-content: start;
+  grid-template-rows: auto auto 1fr auto;
+  row-gap: 0.6rem;
+  padding: var(--space-m);
+  border: 1px solid var(--color-rule);
+  border-radius: 12px;
+  background: #fff;
+}
+
+/* Step 1: the free kit, the lowest-friction thing on the page. */
+.cardFirst {
+  border-color: var(--blush);
+  background: var(--tint-blush, #fdf2f5);
+}
+
+/* Step 3: the offer. */
+.cardFeature {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: var(--cream);
+}
+
+.cardStep {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.cardNumber {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--rose-mauve);
+}
+
+.cardFeature .cardNumber {
+  color: var(--blush);
+}
+
+.cardMeta {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--slate-blue);
+}
+
+.cardFeature .cardMeta {
+  color: var(--blush);
+}
+
+.cardTitle {
+  font-size: 1.4rem;
+  line-height: 1.15;
+  color: var(--navy);
+  text-wrap: balance;
+}
+
+.cardFeature .cardTitle {
+  color: var(--cream);
+}
+
+.cardBody {
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: var(--slate-blue);
+}
+
+.cardFeature .cardBody {
+  color: #dcdce6;
+}
+
+/* CTAs sit on the same baseline across the row, whatever the copy length. */
+.cardLink {
+  align-self: end;
+  justify-self: start;
+  margin-top: 0.4rem;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--slate-blue);
+}
+
+/* The two that matter get a control, not a text link. */
+.cardFirst .cardLink,
+.cardFeature .cardLink {
+  justify-self: stretch;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.9rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.cardFirst .cardLink {
+  background: var(--blush);
+  color: var(--navy);
+}
+
+.cardFeature .cardLink {
+  background: var(--blush);
+  color: var(--navy);
+}
+
+/* Meta, title, body and CTA line up across the row however the copy wraps:
+   card 3's two-line meta otherwise drops its title below the others.
+   Declared last so it wins over .card's own grid-template-rows. */
+@supports (grid-template-rows: subgrid) {
+  .cards > .card {
+    align-content: stretch;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    row-gap: 0.6rem;
+  }
+}
+
+.pillarTagSpacer {
+  visibility: hidden;
+}
+
+.pillarTagFixed {
+  position: absolute;
+  right: 0;
+  /* Measured offset of the in-flow copy from the title box, so the tag keeps
+     the pixel row it occupied inline. */
+  bottom: 2.7px;
+  margin-left: 0;
 }

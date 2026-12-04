@@ -259,3 +259,10 @@
     block-size: auto;
   }
 }
+
+/* Global #2: the free kit, named before the first Calendly button. */
+.startHere {
+  margin-top: var(--space-s);
+  font-size: 0.95rem;
+  color: var(--color-muted);
+}

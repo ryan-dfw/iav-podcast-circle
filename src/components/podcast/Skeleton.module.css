@@ -1,0 +1,89 @@
+/*
+ * Loading placeholders for the episode cards. The sweep is a moving highlight
+ * rather than a pulse, so several cards side by side read as one surface.
+ */
+.card {
+  box-shadow: var(--shadow-soft);
+}
+
+.card:hover {
+  transform: none;
+  box-shadow: var(--shadow-soft);
+}
+
+.block,
+.line {
+  position: relative;
+  overflow: hidden;
+  background: var(--tint-mist);
+}
+
+.line {
+  display: block;
+  height: 0.75rem;
+  border-radius: 999px;
+}
+
+.block::after,
+.line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.65), transparent);
+  animation: sweep 1.4s var(--ease) infinite;
+}
+
+@keyframes sweep {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* Rough heights of the real lines, so the card is the same size either way. */
+.meta {
+  width: 7rem;
+  height: 0.65rem;
+}
+
+.title {
+  width: 92%;
+  height: 1.15rem;
+  margin-top: 0.25rem;
+}
+
+.titleShort {
+  width: 64%;
+  height: 1.15rem;
+}
+
+.text {
+  width: 100%;
+  margin-top: 0.35rem;
+}
+
+.textShort {
+  width: 78%;
+}
+
+.more {
+  width: 9rem;
+  margin-top: 0.5rem;
+}
+
+/* A sweeping highlight is motion; hold it still when that is not wanted. */
+@media (prefers-reduced-motion: reduce) {
+  .block::after,
+  .line::after {
+    animation: none;
+  }
+}
+
+/* Reserves the trailer player's box while the feed loads, so the page below
+   it does not jump down when the player appears. Matches .frame. */
+.player {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-soft);
+}

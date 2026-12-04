@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import { mailto, site } from '@/config/site';
 import { footerExtraNav, primaryNav } from '@/content/navigation';
+import { footerCopy } from '@/content/pages';
+import { ButtonLink } from '@/components/ui/Button';
 import { PendingLink } from '@/components/ui/PendingLink';
 import styles from './SiteFooter.module.css';
 
@@ -8,6 +10,20 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
   return (
     <footer className={styles.footer}>
+      {/* Her v3 mockup closes every page with this block: change list Global #2
+          (a CTA on every page) and Global #3 (the one-sentence positioning). */}
+      <div className={`container ${styles.cta}`}>
+        <div className={styles.ctaCopy}>
+          <p className={styles.ctaTitle}>
+            {footerCopy.cta.title} <em>{footerCopy.cta.titleEm}</em>
+          </p>
+          <p className={styles.ctaLine}>{footerCopy.cta.line}</p>
+        </div>
+        <ButtonLink to={footerCopy.cta.to} variant="blush">
+          {footerCopy.cta.label}
+        </ButtonLink>
+      </div>
+
       <div className={`container ${styles.top}`}>
         <div className={styles.brand}>
           <p className={styles.name}>{site.shortName}</p>
@@ -45,6 +61,8 @@ export function SiteFooter() {
           )}
         </div>
       </div>
+      <p className={`container ${styles.fine}`}>{footerCopy.disclaimer}</p>
+
       <div className={`container ${styles.bottom}`}>
         <p>
           © {year} {site.shortName}

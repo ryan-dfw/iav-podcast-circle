@@ -5,7 +5,10 @@ import styles from './EpisodeCard.module.css';
 
 /** Card for a channel video that has no write-up page on this site; opens it on YouTube. */
 export function VideoCard({ video }: { video: ChannelVideo }) {
-  const summary = video.description.split('\n')[0]?.slice(0, 180);
+  // Trim at a word boundary: slicing at a fixed character count cut mid-word.
+  const firstLine = video.description.split('\n')[0] ?? '';
+  const summary =
+    firstLine.length <= 180 ? firstLine : `${firstLine.slice(0, 180).replace(/\s+\S*$/, '')}\u2026`;
   return (
     <article className={styles.card}>
       <div className={styles.media}>

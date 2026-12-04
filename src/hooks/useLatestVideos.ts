@@ -6,7 +6,7 @@ export type LatestVideos =
   | { status: 'ready'; videos: ChannelVideo[] }
   | { status: 'error' };
 
-export function useLatestVideos(limit = 3): LatestVideos {
+export function useLatestVideos(limit = Infinity): LatestVideos {
   const [state, setState] = useState<LatestVideos>({ status: 'loading' });
   useEffect(() => {
     let alive = true;

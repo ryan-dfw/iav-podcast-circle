@@ -98,3 +98,15 @@
 .details dd {
   margin: 0;
 }
+
+/* The line tying the book to the offer, set apart from the back-cover copy. */
+.offerLine {
+  margin-top: var(--space-xs);
+  padding-left: var(--space-s);
+  border-left: 2px solid var(--blush);
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--slate-blue);
+}
