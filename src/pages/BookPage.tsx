@@ -1,7 +1,9 @@
 import { bookCopy as book } from '@/content';
+import { RichText } from '@/lib/RichText';
 import { site } from '@/config/site';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { BookSignup } from '@/components/book/BookSignup';
+import { CtaLadder } from '@/components/ui/CtaLadder';
 import styles from './BookPage.module.css';
 
 export function BookPage() {
@@ -44,6 +46,9 @@ export function BookPage() {
               {p}
             </p>
           ))}
+          <p className={styles.offerLine}>
+            <RichText value={book.offerLine} />
+          </p>
           <dl className={styles.details}>
             {book.details.map((d) => (
               <div key={d.label}>
@@ -55,6 +60,9 @@ export function BookPage() {
         </div>
       </section>
       <BookSignup />
+
+      {/* Global #2: the book page otherwise offers no way into the ladder. */}
+      <CtaLadder tone="surface" />
     </>
   );
 }

@@ -1,6 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { primaryNav, type NavItem } from '@/content/navigation';
+import { headerCta, primaryNav, type NavItem } from '@/content/navigation';
 import styles from './SiteHeader.module.css';
 
 function NavList({ items, className }: { items: NavItem[]; className?: string }) {
@@ -18,6 +18,14 @@ function NavList({ items, className }: { items: NavItem[]; className?: string })
         </li>
       ))}
     </ul>
+  );
+}
+
+function Cta({ className }: { className?: string }) {
+  return (
+    <Link to={headerCta.to} className={`${styles.cta} ${className ?? ''}`}>
+      {headerCta.label}
+    </Link>
   );
 }
 
@@ -70,11 +78,16 @@ export function SiteHeader() {
 
   return (
     <header ref={headerRef} className={styles.header}>
-      {/* Desktop: navigation split around a centered wordmark, as in the client mockup. */}
+      {/* Desktop: navigation split around a centered wordmark, as in the client
+          mockup she approved. The CTA she asked for in Dec 2026 sits at the end
+          of the right-hand group rather than reflowing the bar. */}
       <nav className={`container ${styles.desktop}`} aria-label="Primary">
         <NavList items={primaryNav.slice(0, half)} className={styles.listStart} />
         <Wordmark />
-        <NavList items={primaryNav.slice(half)} className={styles.listEnd} />
+        <div className={styles.desktopEnd}>
+          <NavList items={primaryNav.slice(half)} className={styles.listEnd} />
+          <Cta />
+        </div>
       </nav>
 
       {/* Mobile / tablet */}
@@ -93,6 +106,9 @@ export function SiteHeader() {
       </div>
       <nav ref={menuRef} id={menuId} className={styles.mobileNav} aria-label="Primary" hidden={!open}>
         <NavList items={primaryNav} className="container" />
+        <div className="container">
+          <Cta className={styles.ctaMobile} />
+        </div>
       </nav>
     </header>
   );

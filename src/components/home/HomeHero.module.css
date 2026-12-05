@@ -1,52 +1,133 @@
-/* Values replicate the first section of ex/Main.dc.html. */
+/* Flat midnight navy with a single butterfly watermark, as in the client's
+   v3 mockup; colours, type and radii are this site's own tokens. */
 .hero {
   position: relative;
   overflow: hidden;
   color: var(--cream);
-  padding: 96px 24px 112px;
-  background: linear-gradient(180deg, var(--slate-blue) 0%, #5e6688 40%, #9a94b8 78%, var(--lavender) 100%);
+  padding: clamp(56px, 7vw, 104px) 24px clamp(64px, 7.5vw, 112px);
+  background: var(--navy);
 }
 
-.sparkleA,
-.sparkleB {
+.butterfly {
   position: absolute;
+  z-index: 0;
+  /* Exactly the client's mockup values (.bfly.drift in the hero):
+     width 200px, right 6%, top 24px, opacity .35, periwinkle #B8C2F0.
+     She asked for this mark to match hers — do not rescale or reposition. */
+  top: 24px;
+  right: 6%;
+  width: 200px;
+  height: auto;
+  color: #b8c2f0;
+  opacity: 0.35;
   pointer-events: none;
-}
-.sparkleA {
-  top: 64px;
-  left: 6%;
-  width: 22px;
-  height: 22px;
-  color: var(--cream);
-  opacity: 0.8;
-}
-.sparkleB {
-  bottom: 72px;
-  right: 8%;
-  width: 16px;
-  height: 16px;
-  color: var(--blush);
-  opacity: 0.7;
 }
 
 .inner {
+  position: relative;
+  z-index: 1;
   max-width: 1200px;
   margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 64px;
+  gap: clamp(40px, 5vw, 80px);
 }
 
+/* Her mockup's ratio: the copy absorbs the spare width on a wide screen, and
+   once the row wraps the kit panel fills it instead of sitting in a narrow
+   column against the left gutter. */
 .copy {
-  flex: 1 1 480px;
+  flex: 999 1 480px;
   min-width: 0;
 }
 
-.eyebrow {
-  margin: 0 0 20px;
+/* The free-kit panel, where the portrait used to sit. */
+.kit {
+  flex: 1 1 364px;
+  min-width: 0;
+  padding: 34px 32px 32px;
+  border-radius: var(--radius);
+  background: var(--cream);
+  color: var(--navy);
+  box-shadow: var(--shadow-soft);
+}
+
+.kitEyebrow {
+  margin: 0 0 14px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--slate-blue);
+}
+
+.kitTitle {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(23px, 2.05vw, 29px);
+  line-height: 1.2;
+  color: var(--navy);
+}
+
+.kitBlurb {
+  margin: 16px 0 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--slate-blue);
+}
+
+.kitLabel {
+  display: block;
+  margin: 26px 0 8px;
+  font-family: var(--font-sans);
   font-size: 14px;
-  letter-spacing: 0.28em;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.kitInput {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 16px;
+  border-radius: 6px;
+  border: 1px solid var(--color-rule);
+  background: #fff;
+  color: var(--navy);
+  font: inherit;
+  font-size: 16px;
+}
+
+.kitInput:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.kitActions {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.kitActions > div,
+.kitActions > a,
+.kitActions button {
+  width: 100%;
+}
+
+.kitActions > a,
+.kitActions button {
+  min-height: 56px;
+  padding: 0.75rem 1.1rem;
+  white-space: normal;
+}
+
+.eyebrow {
+  margin: 0 0 18px;
+  font-size: 13px;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
   color: var(--blush);
 }
@@ -55,7 +136,7 @@
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 500;
-  font-size: clamp(44px, 6vw, 84px);
+  font-size: clamp(40px, 5.4vw, 76px);
   line-height: 1.02;
   color: var(--cream);
 }
@@ -66,141 +147,25 @@
 }
 
 .body {
-  margin: 28px 0 0;
-  max-width: 600px;
-  font-size: 19px;
-  line-height: 1.6;
-  color: #e6e0ee;
-}
-
-.form {
-  margin-top: 36px;
+  margin: 30px 0 0;
   max-width: 560px;
+  font-size: 17px;
+  line-height: 1.7;
+  color: #dcd8e4;
 }
 
-.label {
-  display: block;
-  margin-bottom: 10px;
-  font-size: 15px;
-  color: var(--cream);
+/* Result of the kit request: the sent line, or why it didn't go. */
+.kitNotice {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--slate-blue);
 }
 
-.label strong {
-  font-weight: 500;
+.kitNotice[data-tone='error'] {
+  color: #9a3b52;
 }
 
-.row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.input {
-  flex: 1 1 260px;
-  min-height: 52px;
-  padding: 0 18px;
-  border-radius: 6px;
-  border: 1px solid var(--gray-blue);
-  background: var(--cream);
-  color: var(--navy);
-  font: inherit;
-  font-size: 16px;
-}
-
-.input:focus-visible {
-  outline: 2px solid var(--blush);
-  outline-offset: 2px;
-}
-
-.input[aria-invalid='true'] {
-  border-color: var(--rose-mauve);
-}
-
-.submit {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 52px;
-  padding: 0 26px;
-  border: 0;
-  border-radius: 6px;
-  background: var(--blush);
-  color: var(--navy);
-  text-decoration: none;
-  font: inherit;
-  font-size: 16px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 0.25s var(--ease);
-}
-
-.submit:hover:not(:disabled) {
-  background: var(--lavender);
-}
-
-.submit:focus-visible {
-  outline: 2px solid var(--cream);
-  outline-offset: 2px;
-}
-
-.notice {
-  min-height: 1.5em;
-  margin-top: 8px;
-  font-size: 15px;
-  color: var(--lavender);
-}
-
-.notice[data-tone='error'] {
-  color: var(--blush);
-}
-
-.secondary {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px;
-  margin-top: 20px;
-}
-
-.bookButton {
-  min-height: 2.6rem;
-  padding: 0.55rem 1.3rem;
-  font-size: 15px;
-}
-
-.latest {
-  margin: 0;
-  font-size: 15px;
-}
-
-.latest a {
-  color: var(--lavender);
-}
-
-.latest a:hover {
-  color: var(--cream);
-}
-
-.portrait {
-  flex: 1 1 352px;
-  max-width: 512px;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  border-radius: 256px 256px 12px 12px;
-  background: #1a2a44;
-}
-
-.portrait img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 20%;
-}
-
-/* The shared "not implemented" cross is white; on the pale blush button it needs to be navy to read. */
-.submit:global(.unimplemented-x)::after {
-  background:
-    linear-gradient(to top right, transparent calc(50% - 0.75px), var(--navy) calc(50% - 0.75px), var(--navy) calc(50% + 0.75px), transparent calc(50% + 0.75px)),
-    linear-gradient(to bottom right, transparent calc(50% - 0.75px), var(--navy) calc(50% - 0.75px), var(--navy) calc(50% + 0.75px), transparent calc(50% + 0.75px));
+.kitInput:disabled {
+  opacity: 0.6;
 }

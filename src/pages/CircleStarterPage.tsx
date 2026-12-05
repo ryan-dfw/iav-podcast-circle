@@ -12,7 +12,6 @@ import { useKitRequest } from '@/components/circleStarter/useKitRequest';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { Section } from '@/components/ui/Section';
 import { ButtonLink, buttonClass } from '@/components/ui/Button';
-import { JoinCircleButton } from '@/components/circle/JoinCircleButton';
 import { JournalLines } from '@/components/circleStarter/JournalField';
 import styles from './CircleStarterPage.module.css';
 
@@ -157,7 +156,7 @@ function PageNumbers({ current, total }: { current: number; total: number }) {
               {n}
             </span>
           ) : (
-            <Link to={`/circle-starter/${n}`} className={styles.pageNumber}>
+            <Link to={`/golden-handcuffs-reset/${n}`} className={styles.pageNumber}>
               {n}
             </Link>
           )}
@@ -174,14 +173,14 @@ function CircleStarterNav({ current, total }: { current: number; total: number }
     <nav className={`container ${styles.nav}`} aria-label="Journal pages">
       <div className={styles.navButtons}>
         {prev ? (
-          <ButtonLink to={`/circle-starter/${prev}`} variant="ghost">
+          <ButtonLink to={`/golden-handcuffs-reset/${prev}`} variant="ghost">
             ← Back
           </ButtonLink>
         ) : (
           <span />
         )}
         {next ? (
-          <ButtonLink to={`/circle-starter/${next}`} variant="primary">
+          <ButtonLink to={`/golden-handcuffs-reset/${next}`} variant="primary">
             Next →
           </ButtonLink>
         ) : (
@@ -194,7 +193,7 @@ function CircleStarterNav({ current, total }: { current: number; total: number }
 }
 
 /**
- * "The Circle Starter" — the free 7-day journal promised on the home page
+ * "The Golden Handcuffs Reset" — the free 7-day journal promised on the home page
  * hero, a page at a time like flipping through the printed version.
  *
  * The prose arrives from `/api/kit-content` against the token from the
@@ -301,16 +300,16 @@ export function CircleStarterPage() {
               {closing.paragraphs.map((p) => (
                 <p key={p}>{p}</p>
               ))}
-              <p>{closing.circlePitch.intro}</p>
-              <ul className={styles.closingBullets}>
-                {closing.circlePitch.bullets.map((b) => (
-                  <li key={b}>{b}</li>
-                ))}
-              </ul>
+              {/* The Circle membership pitch that sat here is not rendered:
+                  it advertised the Substack membership Isha has closed (her
+                  2026-12-01 email). The copy is still in the journal content,
+                  so it comes back the moment she supplies a replacement. */}
 
               <h3 className={styles.keepGoingTitle}>{closing.keepGoing.title}</h3>
               <div className={styles.closingCtas}>
-                <JoinCircleButton variant="blush" />
+                <ButtonLink to="/book-a-consultation" variant="blush">
+                  Book a Talent Discovery Session
+                </ButtonLink>
                 <ButtonLink to="/podcast" variant="mauve">
                   {closing.keepGoing.listenTitle}
                 </ButtonLink>

@@ -8,9 +8,10 @@ export const episode01: Episode = {
   slug: 'episode-01',
   number: 1,
   series: 'Let’s Talk For a Bit',
-  title: 'Navigating Narcissism',
+  // Change list: the site matches YouTube (decided 2026-11-30).
+  title: `How to Spot a Narcissist Before It’s Too Late`,
   kicker: 'Insights from Paola’s Journey',
-  headline: 'Navigating Narcissism: Insights from Paola’s Journey',
+  headline: `How to Spot a Narcissist Before It’s Too Late`,
   dek: 'Exploring the emotional impact of narcissistic relationships.',
   summary:
     'Host Isha speaks with Paola about her journey through narcissistic abuse, the book that grew out of her healing, and the small red flags worth noticing.',

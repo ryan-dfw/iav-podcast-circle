@@ -8,8 +8,7 @@
  * in; Netlify serves a static file in preference to the SPA catch-all, so those
  * win automatically and client-side navigation is untouched.
  *
- * Quote images are painted with the same code the share button uses
- * (src/lib/quoteImageCore.ts), running under @napi-rs/canvas.
+ * Social cards are painted with @napi-rs/canvas.
  *
  * No server or serverless function involved: this is build output.
  */
@@ -19,7 +18,6 @@ import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { cmsSnapshotPath } from './cms-paths.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -32,9 +30,8 @@ async function loadContent() {
   await build({
     stdin: {
       contents: `
-        export { getQuotes, getArticles, getEpisodes, articlePath, episodePath } from './src/content/index.ts';
+        export { getEpisodes, episodePath } from './src/content/index.ts';
         export { site } from './src/config/site.ts';
-        export { paintQuote, QUOTE_IMAGE_PRESETS, QUOTE_FONTS, withAlpha } from './src/lib/quoteImageCore.ts';
       `,
       resolveDir: root,
       sourcefile: 'prerender-entry.ts',
@@ -43,7 +40,7 @@ async function loadContent() {
     bundle: true,
     format: 'esm',
     platform: 'node',
-    alias: { '@': join(root, 'src'), '@cms/snapshot': cmsSnapshotPath(root) },
+    alias: { '@': join(root, 'src') },
     outfile,
     logLevel: 'warning',
   });
@@ -64,6 +61,18 @@ async function loadPalette() {
     mauve: read('rose-mauve', '#d9a6b8'),
     grayBlue: read('gray-blue', '#8fa6c9'),
   };
+}
+
+/**
+ * Font families as registered below. These lived in src/lib/quoteImageCore.ts
+ * until the quote series was removed; the episode card overlay still needs them.
+ */
+const QUOTE_FONTS = { sans: '"Inter Variable"', serif: '"Cormorant Garamond"' };
+
+/** `#rrggbb` plus an alpha, as a canvas-ready rgba() string. */
+function withAlphaHex(hex, alpha) {
+  const n = parseInt(hex.replace('#', ''), 16);
+  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
 }
 
 /** Canvas has no document to pull webfonts from, so register them by file. */
@@ -232,16 +241,9 @@ function episodeOverlay(episode, palette) {
 /* -- Main ------------------------------------------------------------- */
 
 const {
-  getQuotes,
-  getArticles,
   getEpisodes,
-  articlePath,
   episodePath,
   site,
-  paintQuote,
-  QUOTE_IMAGE_PRESETS,
-  QUOTE_FONTS,
-  withAlpha: withAlphaHex,
 } = await loadContent();
 
 const palette = await loadPalette();
@@ -254,47 +256,8 @@ const pageTitle = (title) => `${title} · ${site.name}`;
 let images = 0;
 let routes = 0;
 
-// Quote images, painted by the same code as the share button.
-const { width, height } = QUOTE_IMAGE_PRESETS.square;
+// Social cards all land here. (The quote series used to create this folder.)
 await mkdir(join(dist, 'og'), { recursive: true });
-
-// One image for the newest quote: quotes live on the articles page and the
-// quotes index rather than at URLs of their own, so that is what unfurls.
-// The quotes index borrows the newest quote's image.
-const [newest] = getQuotes();
-if (newest) {
-  const canvas = createCanvas(width, height);
-  paintQuote(canvas.getContext('2d'), newest, { palette, preset: 'square' });
-  await writeFile(join(dist, `og/quote-${newest.number}.png`), canvas.toBuffer('image/png'));
-  images += 1;
-
-  await writeRoute(
-    '/articles/quotes',
-    withMeta(shell, {
-      title: pageTitle('Quotes'),
-      description: 'Short quotes from Isha Vazquez, published as a series.',
-      url: absolute('/articles/quotes'),
-      image: { url: absolute(`/og/quote-${newest.number}.png`), width, height },
-      type: 'website',
-    }),
-  );
-  routes += 1;
-}
-
-for (const article of getArticles()) {
-  const card = article.heroImage ? await socialCardFrom(article.heroImage, `article-${article.slug}`, dist) : undefined;
-  if (card) images += 1;
-  await writeRoute(
-    articlePath(article),
-    withMeta(shell, {
-      title: pageTitle(article.title),
-      description: article.dek,
-      url: absolute(articlePath(article)),
-      image: card ? { url: absolute(`/${card.file}`), width: card.width, height: card.height } : undefined,
-    }),
-  );
-  routes += 1;
-}
 
 for (const episode of getEpisodes()) {
   const card = episode.heroImage

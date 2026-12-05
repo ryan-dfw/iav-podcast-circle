@@ -20,7 +20,9 @@ function setMeta(selector: string, attr: 'name' | 'property', key: string, conte
 /** Sets document title + description/OG tags for the current route. */
 export function usePageMeta({ title, description }: PageMeta) {
   useEffect(() => {
-    const fullTitle = title ? `${title} · ${site.name}` : `${site.name} — ${site.tagline}`;
+    // Change list, Global #1: the home title carries the short-form
+    // positioning after the brand. Inner pages stay "<page> · IAV Circle".
+    const fullTitle = title ? `${title} · ${site.name}` : `${site.name} \u2013 ${site.tagline}`;
     const desc = description ?? site.defaultDescription;
     document.title = fullTitle;
     setMeta('meta[name="description"]', 'name', 'description', desc);

@@ -35,10 +35,22 @@
 
 /* Podcast ---------------------------------------------------------- */
 
+/* Two even columns, and a lone card on the last row stretches across both
+   rather than leaving a 2-and-1 ragged edge. */
 .episodes {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  grid-template-columns: 1fr;
   gap: var(--space-l);
+}
+
+@media (min-width: 48rem) {
+  .episodes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .episodes > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
 
 .videoWrap {
@@ -77,45 +89,6 @@
 
 .receives p {
   color: var(--color-muted);
-}
-
-/* Circle ----------------------------------------------------------- */
-
-.circleHero {
-  position: relative;
-  overflow: hidden;
-  padding-block: var(--space-2xl);
-  text-align: center;
-  background:
-    radial-gradient(50% 70% at 15% 20%, rgb(244 201 216 / 0.55), transparent 70%),
-    radial-gradient(50% 70% at 85% 80%, rgb(199 183 217 / 0.6), transparent 70%),
-    var(--cream);
-}
-
-.circleHero::before {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: min(80vw, 38rem);
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  border: 1px solid rgb(10 26 47 / 0.12);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.circleHero > div {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  gap: var(--space-m);
-}
-
-.circleHero h1 {
-  font-size: var(--step-4);
-  font-weight: 400;
-  max-width: 14ch;
 }
 
 .themes {
@@ -216,4 +189,273 @@
   justify-content: center;
   align-items: flex-start;
   gap: var(--space-s);
+}
+
+/* Podcast: the line tying the show to the offer, and the complete roster. */
+.offerLine {
+  max-width: 44rem;
+  /* Centred with the rest of the intro; without the auto margins the block
+     hugged the left gutter while everything above it was centred. */
+  margin: var(--space-xs) auto 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.45;
+  color: var(--slate-blue);
+}
+
+.rosterTitle {
+  margin-top: var(--space-l);
+  font-size: 1.5rem;
+}
+
+.roster {
+  list-style: none;
+  margin: var(--space-s) 0 0;
+  padding: 0;
+  border-top: 1px solid var(--color-rule);
+}
+
+.rosterRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.25rem;
+  padding-block: 0.85rem;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.rosterLabel {
+  flex: 0 0 4.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--slate-blue);
+}
+
+.rosterName {
+  flex: 1 1 16rem;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--navy);
+}
+
+.rosterDate {
+  flex: 0 0 auto;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+/* The trailer sits above the numbered list, set apart from it. */
+.trailerRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.25rem;
+  margin-top: var(--space-s);
+  padding: 0.7rem 1rem;
+  border-radius: var(--radius-l);
+  background: var(--tint-lavender);
+}
+
+.trailerLabel {
+  flex: 0 0 auto;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: var(--navy);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+
+.trailerName {
+  flex: 1 1 14rem;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: var(--navy);
+}
+
+/* The run beyond the featured cards: thumbnails that grow to fill the last
+   row, so the grid never ends on a short ragged line. */
+/* Fixed columns (1 / 2 / 4) and a count rounded to a multiple of four, so
+   every thumbnail row is full at every breakpoint. */
+.compact {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-s);
+  margin: var(--space-l) 0 0;
+  padding: 0;
+}
+
+@media (min-width: 30rem) {
+  .compact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 48rem) {
+  .compact {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.compactItem {
+  min-width: 0;
+}
+
+.compactLink {
+  display: grid;
+  gap: 0.4rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.compactThumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-l);
+  background: var(--tint-mist);
+}
+
+.compactTitle {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  line-height: 1.25;
+  color: var(--navy);
+}
+
+.compactLink:hover .compactTitle {
+  color: var(--slate-blue);
+}
+
+.compactDate {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.seeRest {
+  margin-top: var(--space-m);
+  font-weight: 600;
+}
+
+/* The tail of the run, as linked text rows. */
+.rosterFeed {
+  margin-top: var(--space-l);
+}
+
+/* One line per row: a long title truncates rather than wrapping and doubling
+   the row height. The full text stays available as the link's title. */
+.rosterFeed .rosterName {
+  flex: 1 1 22rem;
+  min-width: 0;
+  font-size: 1.1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rosterFeed .rosterName a {
+  display: inline;
+}
+
+/* Title and date stay on one line at every width; the title gives way. */
+.rosterFeed .rosterRow {
+  flex-wrap: nowrap;
+  gap: 1rem;
+}
+
+.rosterFeed .rosterDate {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* The episode marker is split off the title so it survives truncation. */
+.rosterEp {
+  flex: 0 0 auto;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  white-space: nowrap;
+  color: var(--slate-blue);
+}
+
+.trailerPlayer {
+  width: min(100%, 42rem);
+  margin: var(--space-l) auto 0;
+  text-align: left;
+}
+
+.trailerCaption {
+  margin-top: 0.6rem;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--color-muted);
+}
+
+/* The Episodes band sits straight under the trailer, so it needs less lead-in
+   above the heading than a band that follows body copy. */
+.episodesSection {
+  padding-block-start: calc(var(--space-2xl) / 2);
+}
+
+/* "Listen on …", directly under the Episodes heading. */
+.listenLine {
+  margin: calc(var(--space-l) * -1 + var(--space-xs)) 0 var(--space-l);
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--color-muted);
+}
+
+/* The text tail scrolls inside a fixed box and pages beyond that, so a long
+   back catalogue cannot stretch the page. */
+.rosterScroll {
+  max-height: 26rem;
+  margin-top: var(--space-l);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.rosterScroll .rosterFeed {
+  margin-top: 0;
+}
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-s);
+  margin-top: var(--space-m);
+}
+
+.pagerBtn {
+  padding: 0.45rem 1.1rem;
+  border: 1px solid var(--color-rule);
+  border-radius: 999px;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.pagerBtn:hover:not(:disabled) {
+  background: var(--tint-lavender);
+}
+
+.pagerBtn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.pagerCount {
+  font-size: 0.85rem;
+  color: var(--color-muted);
 }

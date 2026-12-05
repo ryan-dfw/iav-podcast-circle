@@ -33,22 +33,40 @@ export interface BookingSession {
   bookingUrl: string;
 }
 
+export interface BookingFaqItem {
+  question: string;
+  /** Plain text, or a line that wraps the contact email. */
+  answer: string | BookingEmailLine;
+}
+
 export const speakingPath = '/book-a-consultation/speaking';
 
 export const bookingCopy = {
   eyebrow: 'Book a Session',
   title: 'Book a Session with Isha',
   greeting: 'Hello and welcome!',
-  lead: 'Have a talent you’re ready to stop hiding? An upcoming interview to prepare for? You’ve come to the right place. Choose the session that fits where you are, and let’s take your next step together. Planning an event? You can also book Isha to speak.',
+  lead: 'Have a talent you’re ready to stop hiding? You’ve come to the right place. Choose the session that fits where you are, and let’s take your next step together. Planning an event? You can also book Isha to speak.',
+
+  /**
+   * Change list, Global #2: the free kit comes before the conversation, so
+   * the first call to action on this page is not Calendly.
+   */
+  startHere: {
+    lead: 'New here? Start with the free seven-day kit:',
+    linkText: 'The Golden Handcuffs Reset',
+    to: '/#reset',
+  },
 
   sessions: [
     {
       slug: 'talent-discovery',
-      eyebrow: 'Find your gift',
-      title: 'Talent Discovery Session',
-      prompt: 'Have a talent you’re ready to stop hiding?',
+      // Change list line 25: retitle the headline, keep Free / 30 minutes /
+      // Zoom as small print, and describe it as step 2 of the ladder.
+      eyebrow: 'The way in',
+      title: 'Start with a conversation',
+      prompt: 'Wondering what working together could look like?',
       description:
-        'A one-on-one conversation to uncover what lights you up and what’s been holding you back, so you can start sharing your gift with confidence.',
+        'The conversation where Isha walks through what working together could look like, and you leave with one clear next step.',
       bullets: [
         'Explore the strengths people already see in you',
         'Name what’s been keeping your talent on the shelf',
@@ -64,28 +82,29 @@ export const bookingCopy = {
       bookingUrl: 'https://calendly.com/iavcircle/talent-discovery-session',
     },
     {
-      slug: 'interview-prep',
-      eyebrow: 'Get interview ready',
-      title: 'Resume & Interview Prep Session',
-      prompt: 'An upcoming interview to prepare for?',
+      // Change list line 41: a block for the main offer above Speaking. Its
+      // CTA pointed at /circle, which Amendment 3 deletes, so it goes to the
+      // homepage Work With Me section instead. Bullets are her three parts
+      // (change list lines 26-28), verbatim; prices live only in workWithMe.
+      slug: 'offer',
+      eyebrow: 'The offer',
+      title: `Clarity · Courage · Commitment`,
+      prompt: 'Stay & Grow (90 days) or Leave & Build (6 months)',
       description:
-        'We’ll review your resume together, then practice with a one-on-one mock interview tailored to the role you want.',
+        'I help corporate women who feel trapped by their golden handcuffs rewire the fear that keeps them there — using neuroplasticity to build the mindset to grow in their career, or step into the business they desire.',
       bullets: [
-        'Personal feedback on your resume',
-        'A realistic mock interview for your target job',
-        'Coaching on how to tell your story with confidence',
+        `Clarity — See the trap for what it is, and get clear on what you want: your inner gift and your own goals.`,
+        `Courage — Rewire your fear around money and risk, so you see doors instead of walls.`,
+        `Commitment — Choose your path, make the plan, and take action with support and accountability.`,
       ],
-      beforeWeMeet: {
-        before: 'Before we meet: please send your resume and the job posting to ',
-        after: '.',
-      },
+      beforeWeMeet: 'The Talent Discovery conversation is the way to enroll.',
       meta: [
-        { label: 'Length', value: '60 minutes' },
-        { label: 'Format', value: 'Zoom video call' },
-        { label: 'Price', value: '$95' },
+        { label: 'Stay & Grow', value: '90 days' },
+        { label: 'Leave & Build', value: '6 months' },
+        { label: 'Pricing', value: 'Founding spots open monthly' },
       ],
-      cta: 'Book Interview Prep',
-      bookingUrl: 'https://calendly.com/iavcircle/resume-interview-prep-session',
+      cta: 'See the programs',
+      bookingUrl: '/#work-with-me',
     },
     {
       slug: 'speaking',
@@ -145,7 +164,7 @@ export const bookingCopy = {
       {
         question: 'Which session is right for me?',
         answer:
-          'If you’re not sure what your gift is or how to use it, start with the Talent Discovery Session. If you have a specific job or interview coming up, choose Resume & Interview Prep.',
+          'If you’re not sure which program fits, start with the Talent Discovery Session — it is free, and it is where you and Isha choose the path together.',
       },
       {
         question: 'Where do sessions take place?',
@@ -156,15 +175,11 @@ export const bookingCopy = {
         answer: 'You may reschedule at any time through Calendly, using the link in your confirmation email.',
       },
       {
-        question: 'How do I send my resume?',
-        answer: { before: 'Please send your resume to ', after: ' before your scheduled call.' } as BookingEmailLine,
-      },
-      {
         question: 'How do I book Isha to speak at my event?',
         answer:
           'Click “Book Isha to Speak” above and fill in the short request form with your event details, dates and budget. Isha will reply within 3 business days.',
       },
-    ],
+    ] as BookingFaqItem[],
   },
 };
 
@@ -194,7 +209,7 @@ export const speakingCopy = {
     contactAfter: '.',
   },
   options: {
-    referral: ['Podcast', 'Instagram', 'Substack', 'Saw Isha speak', 'Referral', 'Other'],
+    referral: ['Podcast', 'Instagram', 'Saw Isha speak', 'Referral', 'Other'],
     eventType: [
       'Conference',
       'College or student event',

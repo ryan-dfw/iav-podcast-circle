@@ -66,14 +66,14 @@ async function send(message: {
 const shell = (body: string) => `<!doctype html>
 <html><body style="margin:0;padding:24px;background:#f7f4ef;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1a1a1a;line-height:1.5">
 <div style="max-width:32rem;margin:0 auto">${body}
-<p style="margin-top:32px;font-size:12px;color:#4a5568">IAV Podcast Circle · Let’s Talk for a Bit</p>
+<p style="margin-top:32px;font-size:12px;color:#4a5568">IAV Circle · Let’s Talk for a Bit</p>
 </div></body></html>`;
 
 /** The link IS the verification: following it proves the inbox is real. */
 export function sendKitLink(to: string, link: string): Promise<SendResult> {
-  const subject = 'Your Circle Starter journal';
+  const subject = 'Your Golden Handcuffs Reset journal';
   const text = [
-    'Here’s your copy of The Circle Starter — 7 Days to Find Your Gift and Your People.',
+    'Here’s your copy of The Golden Handcuffs Reset — 7 Days to Name the Fear That Keeps You Stuck.',
     '',
     `Open it here: ${link}`,
     '',
@@ -83,8 +83,8 @@ export function sendKitLink(to: string, link: string): Promise<SendResult> {
   ].join('\n');
 
   const html = shell(`
-<h1 style="margin:0 0 16px;font-size:22px;font-weight:600;color:#0a1a2f">Your Circle Starter journal</h1>
-<p style="margin:0 0 16px">Here’s your copy of <strong>The Circle Starter — 7 Days to Find Your Gift and Your People</strong>.</p>
+<h1 style="margin:0 0 16px;font-size:22px;font-weight:600;color:#0a1a2f">Your Golden Handcuffs Reset journal</h1>
+<p style="margin:0 0 16px">Here’s your copy of <strong>The Golden Handcuffs Reset — 7 Days to Name the Fear That Keeps You Stuck</strong>.</p>
 <p style="margin:0 0 24px"><a href="${link}" style="display:inline-block;padding:12px 24px;border-radius:6px;background:#0a1a2f;color:#f7f4ef;text-decoration:none;font-weight:500">Open the journal</a></p>
 <p style="margin:0 0 8px;font-size:14px;color:#4a5568">Keep this email — the same link brings you back to your journal any time, on any device.</p>
 <p style="margin:16px 0 0">— Isha</p>`);

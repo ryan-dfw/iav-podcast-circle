@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { bookingCopy } from '@/content';
 import { mailto, site } from '@/config/site';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -19,6 +20,10 @@ export function BookingPage() {
         </h1>
         <p className={styles.greeting}>{bookingCopy.greeting}</p>
         <p className={styles.lead}>{bookingCopy.lead}</p>
+        <p className={styles.startHere}>
+          {bookingCopy.startHere.lead}{' '}
+          <Link to={bookingCopy.startHere.to}>{bookingCopy.startHere.linkText}</Link>
+        </p>
       </div>
 
       <div className={`container ${styles.sessions}`}>

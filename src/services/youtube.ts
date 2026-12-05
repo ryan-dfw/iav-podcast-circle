@@ -35,7 +35,7 @@ export interface ChannelVideo {
 let latest: Promise<ChannelVideo[]> | undefined;
 
 /** Newest videos on the channel (the feed is already newest-first). Rejects if the feed can't be read. */
-export function fetchLatestVideos(limit = 3): Promise<ChannelVideo[]> {
+export function fetchLatestVideos(limit = Infinity): Promise<ChannelVideo[]> {
   latest ??= fetch('/api/youtube-feed')
     .then((r) => {
       if (!r.ok) throw new Error(`Feed responded ${r.status}`);

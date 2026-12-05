@@ -1,0 +1,63 @@
+.title {
+  font-size: var(--step-2);
+  margin-bottom: var(--space-l);
+}
+
+/* Three across, or one; never two-and-one. */
+.steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-m);
+  margin: 0;
+  padding: 0;
+}
+
+@media (min-width: 52rem) {
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.step {
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+  padding: var(--space-m);
+  background: var(--surface);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-soft);
+}
+
+.meta {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--slate-blue);
+}
+
+.number {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  letter-spacing: 0;
+  color: var(--rose-mauve);
+}
+
+.name {
+  font-size: 1.3rem;
+}
+
+.body {
+  color: var(--color-muted);
+}
+
+.link {
+  margin-top: 0.3rem;
+  font-weight: 600;
+  justify-self: start;
+}

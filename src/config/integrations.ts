@@ -27,11 +27,6 @@ export const integrations = {
     provider: null as null | 'custom',
   },
 
-  circle: {
-    /** Where "Join the Circle" goes — her Substack. */
-    joinUrl: 'https://iavcircle.substack.com/?r=9dbnah&utm_campaign=pub-share-checklist' as string | null,
-  },
-
   events: {
     /**
      * Events are local data for now (`src/content/events.ts`). If the client

@@ -2,6 +2,8 @@
    colours are the site's tokens, not the mockup's hex values. */
 
 .band {
+  position: relative;
+  overflow: hidden;
   padding-block: clamp(4.5rem, 3rem + 5vw, 6.5rem);
   background: var(--cream);
 }
@@ -22,8 +24,24 @@
 }
 
 .stack {
+  position: relative;
+  z-index: 1;
   display: grid;
   gap: var(--space-l);
+}
+
+/* Her mockup places a second, smaller butterfly in this section:
+   .bfly.drift { width:150px; left:4%; top:40px; opacity:.25 } */
+.pathButterfly {
+  position: absolute;
+  z-index: 0;
+  top: 40px;
+  left: 4%;
+  width: 150px;
+  height: auto;
+  color: #b8c2f0;
+  opacity: 0.25;
+  pointer-events: none;
 }
 
 .head {
@@ -101,6 +119,14 @@
   line-height: 1.55;
 }
 
+/* "Where she's going": a quiet rule in the blush, as in her mockup. */
+.going {
+  display: grid;
+  gap: var(--space-xs);
+  padding-left: var(--space-m);
+  border-left: 2px solid var(--blush);
+}
+
 .closing {
   font-family: var(--font-serif);
   font-style: italic;
@@ -123,10 +149,13 @@
   flex: 1 1 20rem;
   min-width: 0;
   max-width: 27.5rem;
+  /* Centred once the split wraps, rather than left against the gutter. */
+  margin-inline: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  object-position: top;
-  border-radius: 12px;
+  object-position: center 20%;
+  /* The site's arch, same token pair as EpisodeHero and the About portrait. */
+  border-radius: 999px 999px var(--radius-l) var(--radius-l);
 }
 
 .missionCopy {
@@ -176,6 +205,7 @@
 }
 
 .pillarTitle {
+  position: relative;
   flex: 1 1 17.5rem;
   font-size: 1.875rem;
 }
@@ -185,4 +215,174 @@
   font-size: 1.0625rem;
   line-height: 1.55;
   color: #dcdce6;
+}
+
+/* The Path: her v3 pairs each title with an inline Clarity/Courage/Commitment
+   pill, in the site's lavender rather than the mockup's own hex. */
+.stepTag {
+  display: inline-block;
+  vertical-align: 0.22em;
+  margin-left: 0.55rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: var(--lavender);
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--navy);
+  white-space: nowrap;
+}
+
+.stepTagSpacer {
+  visibility: hidden;
+}
+
+.stepTagFixed {
+  position: absolute;
+  right: 0;
+  /* 2.7px is where the in-flow copy's bottom sits relative to the title box,
+     so the pill lands on exactly the pixel row it occupied inline. */
+  bottom: 2.7px;
+  margin-left: 0;
+}
+
+.chrysalis {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.25rem;
+  line-height: 1.4;
+  color: var(--blush);
+}
+
+/* Work with me: founding note, the two tracks, CTA, seminar, disclaimer. */
+.foundingNote {
+  max-width: 51rem;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--cream);
+}
+
+.tracks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space-m);
+}
+
+.track {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  padding: var(--space-m);
+  border-radius: 12px;
+  background: var(--cream);
+  color: var(--navy);
+}
+
+.badge {
+  justify-self: start;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: var(--blush);
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+
+.trackLength {
+  margin-top: 0.4rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--slate-blue);
+}
+
+/* .navy h3 sets cream for the steps; the track cards sit on cream, so this
+   needs the extra specificity to win. */
+.navy .trackName {
+  font-size: clamp(2rem, 1.6rem + 1.2vw, 2.5rem);
+  line-height: 1.05;
+  color: var(--navy);
+}
+
+.trackTagline {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.4;
+  color: var(--slate-blue);
+}
+
+.trackList {
+  margin: 0.4rem 0 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.4rem;
+  font-size: 1rem;
+  color: var(--charcoal);
+}
+
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+  margin-top: 0.6rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--color-rule);
+}
+
+.price {
+  font-family: var(--font-serif);
+  font-size: 2.6rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.standard {
+  font-size: 1rem;
+  color: var(--slate-blue);
+  white-space: nowrap;
+}
+
+.installments {
+  font-size: 0.95rem;
+  color: var(--slate-blue);
+}
+
+.ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-s) var(--space-m);
+}
+
+.ctaNote {
+  flex: 1 1 18rem;
+  font-size: 1.0625rem;
+  color: #dcdce6;
+}
+
+.seminar {
+  font-size: 1.0625rem;
+  color: #dcdce6;
+}
+
+.seminar a {
+  color: var(--blush);
+  font-weight: 600;
+}
+
+.disclaimer {
+  max-width: 58rem;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: #a9b2c6;
 }
