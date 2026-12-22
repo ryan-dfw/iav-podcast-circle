@@ -1,0 +1,160 @@
+/* Hero: her navy band, the three covers alongside the positioning. */
+.hero {
+  background: var(--navy);
+  color: var(--cream);
+  padding-block: var(--space-2xl);
+}
+
+.heroInner {
+  display: grid;
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+@media (min-width: 52rem) {
+  .heroInner {
+    grid-template-columns: 1fr 1.1fr;
+    gap: var(--space-2xl);
+  }
+}
+
+.heroEyebrow {
+  color: var(--blush);
+}
+
+.title {
+  /* The global heading colour is navy; this one sits on the navy band. */
+  color: var(--cream);
+  font-size: var(--step-4);
+  font-weight: 400;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.title em {
+  color: var(--blush);
+}
+
+.intro {
+  margin-top: var(--space-m);
+  max-width: 34rem;
+  line-height: 1.7;
+  color: rgb(247 244 239 / 0.86);
+}
+
+/* Three across at every width: a cover row never ends ragged. */
+.covers {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.6rem, 1.6vw, 1.2rem);
+  margin: 0;
+  padding: 0;
+}
+
+.covers img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 3px;
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.45);
+}
+
+/* One book per row: cover, then the description. */
+.book {
+  display: grid;
+  gap: var(--space-l);
+  align-items: center;
+  padding-block: var(--space-2xl);
+  border-bottom: 1px solid var(--color-rule);
+  scroll-margin-top: calc(var(--header-h, 4.75rem) + var(--space-s));
+}
+
+@media (min-width: 52rem) {
+  .book {
+    grid-template-columns: minmax(0, 20rem) 1fr;
+    gap: clamp(2rem, 5vw, 4.5rem);
+  }
+}
+
+.cover {
+  width: 100%;
+  max-width: 15rem;
+  height: auto;
+  margin-inline: auto;
+  border-radius: 4px;
+  box-shadow: var(--shadow-soft);
+}
+
+@media (min-width: 52rem) {
+  .cover {
+    max-width: none;
+  }
+}
+
+.text {
+  display: grid;
+  gap: var(--space-xs);
+  align-content: start;
+  max-width: 42rem;
+}
+
+.bookTitle {
+  font-size: var(--step-3);
+}
+
+.subtitle {
+  font-family: var(--font-serif);
+  font-size: var(--step-1);
+  font-style: italic;
+  color: var(--slate-blue);
+}
+
+.includes {
+  margin: var(--space-xs) 0 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.quote {
+  margin-top: var(--space-s);
+  padding-left: var(--space-s);
+  border-left: 3px solid var(--blush);
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-style: italic;
+  line-height: 1.3;
+  color: var(--navy);
+}
+
+.buy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-s) var(--space-m);
+  margin-top: var(--space-m);
+}
+
+.price {
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.reset {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.resetLink {
+  font-weight: 600;
+}
+
+/* Her books' own line; the sitewide legal line is in the footer. */
+.fine {
+  padding-block: var(--space-l);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--color-muted);
+}

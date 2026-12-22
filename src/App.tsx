@@ -6,6 +6,7 @@ import { AboutPage } from '@/pages/AboutPage';
 import { PodcastPage } from '@/pages/PodcastPage';
 import { EpisodePage } from '@/pages/EpisodePage';
 import { BookPage } from '@/pages/BookPage';
+import { EbooksPage } from '@/pages/EbooksPage';
 import { BookingPage } from '@/pages/BookingPage';
 import { SpeakingRequestPage } from '@/pages/SpeakingRequestPage';
 import { CircleStarterPage } from '@/pages/CircleStarterPage';
@@ -32,6 +33,7 @@ export function App() {
           <Route path="podcast/:slug" element={<EpisodePage />} />
           <Route path="about" element={<AboutPage />} />
           <Route path="book" element={<BookPage />} />
+          <Route path="ebooks" element={<EbooksPage />} />
           <Route path="book-a-consultation" element={<BookingPage />} />
           <Route path="book-a-consultation/speaking" element={<SpeakingRequestPage />} />
           <Route path="golden-handcuffs-reset" element={<Navigate to="/golden-handcuffs-reset/1" replace />} />

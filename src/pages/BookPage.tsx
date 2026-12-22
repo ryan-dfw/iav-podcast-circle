@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { bookCopy as book } from '@/content';
 import { RichText } from '@/lib/RichText';
 import { site } from '@/config/site';
@@ -59,6 +60,10 @@ export function BookPage() {
           </dl>
         </div>
       </section>
+      <p className={`container ${styles.ebooksLine}`}>
+        {book.ebooks.lead} <Link to={book.ebooks.to}>{book.ebooks.linkText}</Link>
+      </p>
+
       <BookSignup />
 
       {/* Global #2: the book page otherwise offers no way into the ladder. */}
