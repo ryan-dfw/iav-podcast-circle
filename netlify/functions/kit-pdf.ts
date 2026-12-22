@@ -13,6 +13,8 @@ import { fileURLToPath } from 'node:url';
 import { readToken } from './_lib/token';
 
 const FILE = 'circle-starter-7-day-journal.pdf';
+/** What the reader's download is called; the bundled file keeps its old name. */
+const DOWNLOAD_NAME = 'golden-handcuffs-reset-7-day-journal.pdf';
 
 /** Bundlers move things around; try the places it can legitimately land. */
 function candidatePaths(): string[] {
@@ -63,7 +65,7 @@ export default async (req: Request): Promise<Response> => {
     headers: {
       'Content-Type': 'application/pdf',
       'Content-Length': String(pdf.byteLength),
-      'Content-Disposition': `attachment; filename="${FILE}"`,
+      'Content-Disposition': `attachment; filename="${DOWNLOAD_NAME}"`,
       'Cache-Control': 'private, no-store',
     },
   });

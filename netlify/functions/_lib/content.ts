@@ -10,12 +10,14 @@
  *
  * Transcribed verbatim from the client's own print-ready journal
  * (ref/u.html, not part of the app), which is also the source of the PDF.
+ * The title is the exception: it was "Uncover Your Gift" until the kit was
+ * renamed, and was changed here and in the PDF together.
  */
 import type { CircleStarterContent } from '../../../src/content/circleStarterTypes';
 
 export const circleStarterContent: CircleStarterContent = {
   eyebrow: 'A 7-Day Guided Journal',
-  title: 'Uncover Your Gift',
+  title: 'The Golden Handcuffs Reset',
   subtitle: 'Seven days, a few honest questions, and the gift that was there all along.',
   byline: 'by Isha Vazquez · host of Let’s Talk for a Bit',
 
