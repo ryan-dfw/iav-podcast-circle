@@ -323,6 +323,12 @@ export const bookCopy = {
    * the offer. Her wording, pending her own approval of it.
    */
   offerLine: ['', { em: 'Talent Within' }, ' is the story behind Clarity · Courage · Commitment.'] as RichText,
+  /** The Signals Series, her three ebooks. */
+  ebooks: {
+    lead: 'While the memoir is in progress:',
+    linkText: 'The Signals Series, three ebooks by I. A. Vazquez',
+    to: '/ebooks',
+  },
   detailsSample: true,
   details: [
     { label: 'Release', value: 'Coming 2027' },
@@ -409,4 +415,106 @@ export const ctaLadder = {
       to: '/#work-with-me',
     },
   ],
+};
+
+/**
+ * The Signals Series: three ebooks, out 2026-12-31.
+ *
+ * Copy, prices and buy links are the client's, from the page she supplied on
+ * 2026-12-22 (a standalone HTML file); only the markup is ours. The covers
+ * were converted to webp under public/images/ebooks.
+ */
+export const RELEASE_DATE = new Date(2026, 11, 31);
+
+export const ebooksCopy = {
+  eyebrow: 'The Signals Series',
+  title: 'For every woman who has outgrown',
+  titleAccent: 'the room she\u2019s in.',
+  intro:
+    'Three ebooks by I. A. Vazquez, for the woman who isn\u2019t sure yet whether to stay and grow or go and build.',
+  comingLabel: 'Out December 31',
+  outLabel: 'Out now',
+  preorderCta: 'Pre-order the ebook',
+  buyCta: 'Get the ebook',
+  books: [
+    {
+      id: 'book1',
+      eyebrow: 'Book 1 \u00b7 Start here',
+      title: 'Imposter Syndrome Is a Signal, Not a Warning',
+      subtitle: 'What That Voice Is Really Telling You, and How to Choose Your Next Step',
+      body: 'You earned your seat at the table. So why does the room suddenly feel too small, and why does that voice keep asking, \u201cWho do you think you are?\u201d',
+      includes: [
+        'What your brain is doing when the fear shows up, in plain language',
+        'The Chrysalis Map, to see where you stand right now',
+        'The Mindset Status Check, a 20-question self-assessment',
+        'Wait. Think. Move., a simple practice for choosing your next step',
+      ],
+      quote: 'Imposter syndrome is not a warning. It\u2019s a signal.',
+      price: '$4.99',
+      url: 'https://books2read.com/u/vYrJp6',
+      cover: {
+        src: '/images/ebooks/book1.webp',
+        thumb: { src: '/images/ebooks/book1_thumb.webp', width: 400 },
+        alt: 'Cover of Imposter Syndrome Is a Signal, Not a Warning by I. A. Vazquez.',
+        width: 800,
+        height: 1280,
+      },
+    },
+    {
+      id: 'book2',
+      eyebrow: 'Book 2',
+      title: 'Rewire',
+      subtitle: 'The Power of Neuroplasticity for the Woman Who Feels Stuck',
+      body: 'You\u2019ve done everything you were supposed to do, and you still feel stuck. You\u2019ve been told to \u201cjust think positive,\u201d and you want to understand what\u2019s actually happening in your brain.',
+      includes: [
+        'How your brain changes, in plain words',
+        'The GIFT method: Ground yourself, Inner voice, Face the in-between, Take the leap',
+        'A Rewire Practice at the end of every chapter',
+        'A 90-Day Rewire Plan',
+      ],
+      quote: 'Your brain can change. So can you.',
+      price: '$6.99',
+      url: 'https://books2read.com/u/xgEdGP',
+      cover: {
+        src: '/images/ebooks/book2.webp',
+        thumb: { src: '/images/ebooks/book2_thumb.webp', width: 400 },
+        alt: 'Cover of Rewire by I. A. Vazquez.',
+        width: 800,
+        height: 1280,
+      },
+    },
+    {
+      id: 'book3',
+      eyebrow: 'Book 3',
+      title: 'Golden Handcuffs',
+      subtitle: 'Rewire Your Mindset About Money, Risk and Your Next Career Move',
+      body: 'Your salary, your title or your identity is keeping you in a room you\u2019ve outgrown. This book helps you see the trap, then choose your door: stay and grow, or go and build.',
+      includes: [
+        'The Golden Handcuffs Assessment, to find which lock holds you the tightest',
+        'Five steps built on Clarity, Courage and Commitment',
+        'Ways to rewire the fear around money and risk',
+        'A practice and journal questions in every chapter',
+      ],
+      quote: 'Golden handcuffs are a mindset trap, not a life sentence.',
+      price: '$9.99',
+      url: 'https://books2read.com/u/dK5JaE',
+      cover: {
+        src: '/images/ebooks/book3.webp',
+        thumb: { src: '/images/ebooks/book3_thumb.webp', width: 400 },
+        alt: 'Cover of Golden Handcuffs by I. A. Vazquez.',
+        width: 800,
+        height: 1280,
+      },
+    },
+  ],
+  reset: {
+    eyebrow: 'Free',
+    title: 'Not ready for a book yet?',
+    body: 'Start with The Golden Handcuffs Reset, a short daily practice for seven days to name the fear that keeps you stuck.',
+    cta: 'Get the free Reset',
+    to: '/#reset',
+  },
+  /** Her books' own line, alongside the sitewide disclaimer in the footer. */
+  fine: 'These ebooks are for coaching and personal development purposes only. They are not medical advice.',
+  meta: 'Three ebooks for every woman who has outgrown the room she\u2019s in, and isn\u2019t sure yet whether to stay and grow or go and build. Out December 31.',
 };

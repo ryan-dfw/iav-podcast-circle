@@ -110,3 +110,11 @@
   line-height: 1.5;
   color: var(--slate-blue);
 }
+
+/* Pointer to the ebooks page, between the memoir and the early-reader list. */
+.ebooksLine {
+  margin: 0 auto var(--space-l);
+  text-align: center;
+  font-size: 1rem;
+  color: var(--color-muted);
+}

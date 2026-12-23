@@ -30,7 +30,7 @@ async function loadContent() {
   await build({
     stdin: {
       contents: `
-        export { getEpisodes, episodePath } from './src/content/index.ts';
+        export { getEpisodes, episodePath, ebooksCopy } from './src/content/index.ts';
         export { site } from './src/config/site.ts';
       `,
       resolveDir: root,
@@ -243,6 +243,7 @@ function episodeOverlay(episode, palette) {
 const {
   getEpisodes,
   episodePath,
+  ebooksCopy,
   site,
 } = await loadContent();
 
@@ -258,6 +259,19 @@ let routes = 0;
 
 // Social cards all land here. (The quote series used to create this folder.)
 await mkdir(join(dist, 'og'), { recursive: true });
+
+// The Signals Series: a page worth unfurling properly when she shares it.
+await writeRoute(
+  '/ebooks',
+  withMeta(shell, {
+    title: pageTitle('Ebooks'),
+    description: ebooksCopy.meta,
+    url: absolute('/ebooks'),
+    image: { url: absolute('/images/ebooks/share.jpg'), width: 1080, height: 1080 },
+    type: 'website',
+  }),
+);
+routes += 1;
 
 for (const episode of getEpisodes()) {
   const card = episode.heroImage
